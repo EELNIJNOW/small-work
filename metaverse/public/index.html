@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D Metaverse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen">
+    <div class="login-box">
+      <h1>2D Metaverse</h1>
+      <p>Welcome to the virtual space!</p>
+      <input type="text" id="nickname-input" placeholder="Enter your nickname" maxlength="12" autofocus>
+      <button id="join-btn">Next</button>
+    </div>
+  </div>
+
+  <!-- Character Customization Screen -->
+  <div id="customize-screen" class="hidden">
+    <div class="customize-container">
+      <div class="customize-panel">
+        <h2>Create Your Character</h2>
+
+        <div class="customize-section">
+          <label>Gender</label>
+          <div class="gender-buttons">
+            <button class="gender-btn" data-gender="male">Male</button>
+            <button class="gender-btn" data-gender="female">Female</button>
+          </div>
+        </div>
+
+        <div class="customize-section">
+          <label>Skin Tone</label>
+          <div class="swatch-row">
+            <div class="skin-swatch swatch"></div>
+            <div class="skin-swatch swatch"></div>
+            <div class="skin-swatch swatch"></div>
+            <div class="skin-swatch swatch"></div>
+          </div>
+        </div>
+
+        <div class="customize-section">
+          <label>Hair Color</label>
+          <div class="swatch-row">
+            <div class="hair-color-swatch swatch"></div>
+            <div class="hair-color-swatch swatch"></div>
+            <div class="hair-color-swatch swatch"></div>
+            <div class="hair-color-swatch swatch"></div>
+            <div class="hair-color-swatch swatch"></div>
+          </div>
+        </div>
+
+        <div class="customize-section">
+          <label>Hair Style</label>
+          <div class="style-selector">
+            <button class="style-arrow" id="hair-prev">&lt;</button>
+            <span id="hair-style-label">short</span>
+            <button class="style-arrow" id="hair-next">&gt;</button>
+          </div>
+        </div>
+
+        <div class="customize-section">
+          <label>Top Color</label>
+          <div class="swatch-row">
+            <div class="top-color-swatch swatch"></div>
+            <div class="top-color-swatch swatch"></div>
+            <div class="top-color-swatch swatch"></div>
+            <div class="top-color-swatch swatch"></div>
+            <div class="top-color-swatch swatch"></div>
+            <div class="top-color-swatch swatch"></div>
+          </div>
+        </div>
+
+        <div class="customize-section">
+          <label>Top Style</label>
+          <div class="style-selector">
+            <button class="style-arrow" id="top-prev">&lt;</button>
+            <span id="top-style-label">tshirt</span>
+            <button class="style-arrow" id="top-next">&gt;</button>
+          </div>
+        </div>
+
+        <button id="enter-btn">Enter Metaverse</button>
+      </div>
+
+      <div class="preview-panel">
+        <canvas id="char-preview" width="200" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="hidden">
+    <div id="header">
+      <span id="title">2D Metaverse</span>
+      <span id="online-count">Online: 0</span>
+    </div>
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+      <div id="chat-panel">
+        <div id="chat-log"></div>
+        <div id="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Type a message..." maxlength="200">
+          <button id="chat-send-btn">Send</button>
+        </div>
+      </div>
+    </div>
+    <div id="info-bar">
+      <span id="position-info">Position: (0, 0)</span>
+      <span id="controls-info">Move: Arrow Keys | Chat: Enter</span>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

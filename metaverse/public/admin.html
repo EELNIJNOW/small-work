@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map Maker - Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Admin Login -->
+  <div id="admin-login">
+    <div class="login-box">
+      <h1>Map Maker</h1>
+      <p style="color:#888;margin-bottom:16px;">Admin access required</p>
+      <input type="password" id="admin-password" placeholder="Admin password" autofocus>
+      <button id="admin-login-btn">Login</button>
+      <div id="login-error" class="error hidden"></div>
+    </div>
+  </div>
+
+  <!-- Map Editor -->
+  <div id="editor" class="hidden">
+    <div id="toolbar">
+      <h2>Map Maker</h2>
+
+      <div class="control-group">
+        <div class="btn-tools">
+          <button class="tool-btn active" data-tool="paint">Paint</button>
+          <button class="tool-btn" data-tool="erase">Erase</button>
+          <button class="tool-btn" data-tool="portal">Portal</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Map Size</label>
+        <div class="control-row">
+          <span>W:</span><input type="number" id="map-width" min="10" max="100">
+          <span>H:</span><input type="number" id="map-height" min="10" max="100">
+          <button class="btn btn-resize" id="resize-btn">Resize</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Spawn Point</label>
+        <div class="control-row">
+          <span>X:</span><input type="number" id="spawn-x" min="0">
+          <span>Y:</span><input type="number" id="spawn-y" min="0">
+        </div>
+      </div>
+
+      <h3>Floors</h3>
+      <div class="tile-grid" id="tiles-floor"></div>
+
+      <h3>Walls</h3>
+      <div class="tile-grid" id="tiles-wall"></div>
+
+      <h3>Furniture</h3>
+      <div class="tile-grid" id="tiles-furniture"></div>
+
+      <h3>Appliances</h3>
+      <div class="tile-grid" id="tiles-appliances"></div>
+
+      <h3>Nature</h3>
+      <div class="tile-grid" id="tiles-nature"></div>
+
+      <h3>Special</h3>
+      <div class="tile-grid" id="tiles-special"></div>
+
+      <div class="control-group" style="margin-top:16px;">
+        <button class="btn btn-save" id="save-btn" style="width:100%;">Save Map</button>
+      </div>
+    </div>
+
+    <div id="map-canvas-container">
+      <canvas id="map-canvas"></canvas>
+    </div>
+
+    <div id="status-bar">
+      <span id="cursor-pos">Position: (0, 0)</span>
+      <span id="current-tile">Tile: none</span>
+      <span id="map-size">Size: 0 x 0</span>
+    </div>
+  </div>
+
+  <!-- Portal Dialog -->
+  <div id="portal-dialog" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>Set Portal Destination</h3>
+      <label style="font-size:0.85rem;color:#aaa;">Target Map Name:</label>
+      <input type="text" id="portal-target-map" placeholder="e.g., floor2">
+      <label style="font-size:0.85rem;color:#aaa;">Target X:</label>
+      <input type="number" id="portal-target-x" placeholder="5">
+      <label style="font-size:0.85rem;color:#aaa;">Target Y:</label>
+      <input type="number" id="portal-target-y" placeholder="5">
+      <div style="margin-top:12px;">
+        <button class="btn btn-save" id="portal-save">Save Portal</button>
+        <button class="btn btn-danger" id="portal-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/mapmaker.js"></script>
+</body>
+</html>

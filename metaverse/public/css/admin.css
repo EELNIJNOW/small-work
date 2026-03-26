@@ -1,0 +1,223 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#admin-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-box {
+  text-align: center;
+  padding: 40px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.login-box h1 { color: #e94560; margin-bottom: 16px; }
+
+.login-box input {
+  padding: 10px 16px;
+  font-size: 1rem;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background: #16213e;
+  color: #eee;
+  outline: none;
+  width: 240px;
+}
+
+.login-box button {
+  display: block;
+  margin: 12px auto 0;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 8px;
+  background: #e94560;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#admin-login .error { color: #e94560; margin-top: 8px; font-size: 0.9rem; }
+
+/* Editor Layout */
+#editor {
+  display: flex;
+  height: 100vh;
+}
+
+#toolbar {
+  width: 280px;
+  background: #16213e;
+  padding: 12px;
+  overflow-y: auto;
+  border-right: 1px solid #333;
+  flex-shrink: 0;
+}
+
+#toolbar h2 { font-size: 1rem; margin-bottom: 8px; color: #e94560; }
+#toolbar h3 { font-size: 0.85rem; margin: 12px 0 6px; color: #aaa; }
+
+#map-canvas-container {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  background: #111;
+}
+
+#map-canvas {
+  cursor: crosshair;
+}
+
+/* Tile Palette */
+.tile-category { margin-bottom: 12px; }
+.tile-category-title {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.tile-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tile-option {
+  width: 36px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.tile-option:hover { border-color: #888; }
+.tile-option.active { border-color: #e94560; box-shadow: 0 0 6px rgba(233,69,96,0.5); }
+
+/* Controls */
+.control-group {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #333;
+}
+
+.control-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.control-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.control-row input {
+  width: 60px;
+  padding: 4px 8px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: #1a1a2e;
+  color: #eee;
+  font-size: 0.85rem;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.btn-save { background: #2ecc71; }
+.btn-save:hover { background: #27ae60; }
+.btn-resize { background: #3498db; }
+.btn-resize:hover { background: #2980b9; }
+.btn-danger { background: #e74c3c; }
+.btn-danger:hover { background: #c0392b; }
+
+.btn-tools {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.tool-btn {
+  padding: 6px 10px;
+  border: 1px solid #333;
+  background: #1a1a2e;
+  color: #eee;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.tool-btn.active { background: #e94560; border-color: #e94560; }
+
+/* Status Bar */
+#status-bar {
+  padding: 6px 16px;
+  background: #16213e;
+  border-top: 1px solid #333;
+  font-size: 0.8rem;
+  color: #888;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Portal Dialog */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal {
+  background: #16213e;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  min-width: 300px;
+}
+
+.modal h3 { margin-bottom: 12px; color: #e94560; }
+.modal input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1a1a2e;
+  color: #eee;
+}
+.modal .btn { margin-right: 8px; }
+
+.hidden { display: none !important; }
